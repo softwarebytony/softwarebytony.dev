@@ -106,7 +106,7 @@ export const PERSONAL = {
     'Racket sports when I step away from the screen, and weekend football — backing Manchester United and Real Madrid.',
   games: ['Chess', 'FIFA', 'GTA VI', 'English 8-Ball'],
   gamesNote:
-    'Rapid and blitz games on Chess.com, FIFA, English 8-ball pool (reds & yellows, then the black), and patiently waiting on GTA VI.',
+    'Rapid and blitz on Chess.com, English 8-ball pool, FIFA, and currently playing through GTA VI.',
   chessHandle: 'checkbytony',
   chessUrl: 'https://www.chess.com/member/checkbytony',
   spotifyHandle: 'musicbytony',
