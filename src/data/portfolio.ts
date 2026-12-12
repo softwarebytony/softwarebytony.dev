@@ -95,7 +95,7 @@ export const PROFILE = {
     instagram: 'https://instagram.com/igbytony',
     threads: 'https://www.threads.net/@threadsbytony',
     chess: 'https://www.chess.com/member/checkbytony',
-    spotify: 'https://open.spotify.com/user/musicbytony',
+    spotify: 'https://open.spotify.com/user/nevada1-',
   },
 };
 
@@ -110,7 +110,7 @@ export const PERSONAL = {
   chessHandle: 'checkbytony',
   chessUrl: 'https://www.chess.com/member/checkbytony',
   spotifyHandle: 'musicbytony',
-  spotifyUrl: 'https://open.spotify.com/user/musicbytony',
+  spotifyUrl: 'https://open.spotify.com/user/nevada1-',
   musicNote:
     'Playlists and steady rotation while building — always on the lookout for the next record worth looping.',
   socials: [
@@ -118,7 +118,7 @@ export const PERSONAL = {
     { label: 'Instagram', handle: '@igbytony', href: 'https://instagram.com/igbytony' },
     { label: 'Threads', handle: '@threadsbytony', href: 'https://www.threads.net/@threadsbytony' },
     { label: 'Chess.com', handle: 'checkbytony', href: 'https://www.chess.com/member/checkbytony' },
-    { label: 'Spotify', handle: 'musicbytony', href: 'https://open.spotify.com/user/musicbytony' },
+    { label: 'Spotify', handle: 'musicbytony', href: 'https://open.spotify.com/user/nevada1-' },
   ],
 };
 
