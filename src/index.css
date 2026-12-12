@@ -1,0 +1,276 @@
+@import "tailwindcss";
+
+:root {
+  /* Light Mode — Crisp Swiss Monograph */
+  --bg: #fafafa;
+  --bg-subtle: #f1f1ef;
+  --surface: #ffffff;
+  --surface-elevated: #ffffff;
+  --ink: #111111;
+  --ink-secondary: #4e4e52;
+  --ink-muted: #75757a;
+  --border: #e5e5e2;
+  --border-strong: #c8c8c4;
+  --accent: #1d4ed8;
+  --accent-soft: rgba(29, 78, 216, 0.08);
+  --accent-ink: #ffffff;
+  --shadow-card: 0 1px 2px rgba(17, 17, 17, 0.04), 0 6px 18px -10px rgba(17, 17, 17, 0.06);
+  --shadow-elevated: 0 16px 40px -12px rgba(17, 17, 17, 0.16), 0 2px 6px rgba(17, 17, 17, 0.05);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Precision Motion Curves (Emil Kowalski / animations.dev) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+:root[data-theme="dark"] {
+  /* Dark Mode — Neutral Graphite Drafting Table */
+  --bg: #111113;
+  --bg-subtle: #1a1a1d;
+  --surface: #161618;
+  --surface-elevated: #1e1e22;
+  --ink: #f4f4f5;
+  --ink-secondary: #a1a1aa;
+  --ink-muted: #76767f;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.2);
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.13);
+  --accent-ink: #0f172a;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px -14px rgba(0, 0, 0, 0.5);
+  --shadow-elevated: 0 20px 56px -12px rgba(0, 0, 0, 0.72), 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent);
+    color: var(--accent-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tactile button press feedback */
+.pressable {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.pressable:active {
+  transform: scale(0.97);
+}
+
+/* Hover-only lifts gated for fine pointers */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift {
+    transition:
+      transform 220ms var(--ease-out),
+      border-color 180ms ease,
+      box-shadow 220ms var(--ease-out);
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-card);
+  }
+
+  .hover-arrow-shift .arrow-icon {
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .hover-arrow-shift:hover .arrow-icon {
+    transform: translate(2px, -2px);
+  }
+
+  .brand-link .brand-mark-svg {
+    transition: transform 220ms var(--ease-out);
+  }
+
+  .brand-link:hover .brand-mark-svg {
+    transform: translateY(-0.5px);
+  }
+
+  .brand-link .brand-keystone {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 200ms var(--ease-out);
+  }
+
+  .brand-link:hover .brand-keystone {
+    transform: scale(1.24);
+  }
+}
+
+/* BrandMark vector draw-in on initial page load (CSS off-main-thread) */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: 1.05;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes keystonePop {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.brand-draw-a {
+  stroke-dasharray: 1.05;
+  stroke-dashoffset: 1.05;
+  animation: drawStroke 440ms var(--ease-out) 60ms forwards;
+}
+
+.brand-draw-o {
+  stroke-dasharray: 1.05;
+  stroke-dashoffset: 1.05;
+  animation: drawStroke 420ms var(--ease-out) 180ms forwards;
+}
+
+.brand-keystone-enter {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: keystonePop 240ms var(--ease-out) 380ms forwards;
+}
+
+/* Clean line entrance reveal (hardware-accelerated, descender-safe) */
+@keyframes clipRevealUp {
+  from {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    clip-path: inset(-0.1em 0 -0.24em 0);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-line {
+  animation: clipRevealUp 480ms var(--ease-out) both;
+}
+
+/* Dual-layer clip-path pill transition */
+.clip-tab-overlay {
+  transition: clip-path 260ms var(--ease-out);
+  will-change: clip-path;
+}
+
+/* Interruptible CSS Grid Accordion */
+.accordion-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 280ms var(--ease-out),
+    opacity 220ms ease;
+}
+
+.accordion-grid[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+/* Toast notification with @starting-style */
+.sonner-toast {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition:
+    opacity 220ms var(--ease-out),
+    transform 260ms var(--ease-out);
+}
+
+@starting-style {
+  .sonner-toast {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
+
+/* View Transitions circular theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Reduced motion: gentler transitions, zero positional displacement */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .reveal-line,
+  .brand-draw-a,
+  .brand-draw-o,
+  .brand-keystone-enter {
+    animation: none;
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    stroke-dashoffset: 0;
+    stroke-dasharray: none;
+  }
+
+  .pressable:active,
+  .hover-lift:hover,
+  .hover-arrow-shift:hover .arrow-icon,
+  .brand-link:hover .brand-mark-svg,
+  .brand-link:hover .brand-keystone {
+    transform: none;
+  }
+
+  .clip-tab-overlay,
+  .accordion-grid,
+  .sonner-toast {
+    transition-duration: 120ms;
+  }
+}

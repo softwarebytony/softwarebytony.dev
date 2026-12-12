@@ -1,0 +1,36 @@
+<svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .tile { fill: #fafafa; }
+    .ink { stroke: #111111; }
+    .accent { fill: #1d4ed8; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #111113; }
+      .ink { stroke: #f4f4f5; }
+      .accent { fill: #60a5fa; }
+    }
+  </style>
+  <defs>
+    <mask id="ao-fav-cut">
+      <rect width="40" height="40" fill="white" />
+      <circle cx="25.5" cy="23" r="9.6" fill="black" />
+    </mask>
+    <clipPath id="ao-fav-base">
+      <rect x="0" y="6" width="40" height="26" />
+    </clipPath>
+  </defs>
+  <rect width="40" height="40" rx="8" class="tile" />
+  <g transform="translate(20 20) scale(0.84) translate(-20 -20)">
+    <g clip-path="url(#ao-fav-base)">
+      <path
+        d="M5.2 33.5L15.8 9.2L26.4 33.5"
+        class="ink"
+        stroke-width="3.4"
+        stroke-linejoin="miter"
+        stroke-miterlimit="6"
+        mask="url(#ao-fav-cut)"
+      />
+    </g>
+    <circle cx="25.5" cy="23" r="7.4" class="ink" stroke-width="3.4" />
+    <circle cx="15.8" cy="23" r="2.6" class="accent" />
+  </g>
+</svg>
