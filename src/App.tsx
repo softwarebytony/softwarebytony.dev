@@ -5,6 +5,7 @@ import { Hero } from './components/Hero';
 import { WorkSection } from './components/WorkSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { CapabilitiesSection } from './components/CapabilitiesSection';
+import { PersonalSection } from './components/PersonalSection';
 import { Footer } from './components/Footer';
 import { ProjectDrawer } from './components/ProjectDrawer';
 import { CommandPalette } from './components/CommandPalette';
@@ -52,7 +53,7 @@ export function App() {
 
   // Active section scroll-spy
   useEffect(() => {
-    const sectionIds = ['work', 'experience', 'systems', 'contact'];
+    const sectionIds = ['work', 'experience', 'systems', 'beyond', 'contact'];
     const elements = sectionIds
       .map((id) => document.getElementById(id))
       .filter((el): el is HTMLElement => el !== null);
@@ -97,6 +98,7 @@ export function App() {
           <WorkSection onSelectProject={setSelectedProject} />
           <ExperienceSection />
           <CapabilitiesSection />
+          <PersonalSection />
         </main>
 
         <Footer onCopy={handleCopy} />

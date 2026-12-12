@@ -242,6 +242,61 @@
   mix-blend-mode: normal;
 }
 
+/* Subtle hardware-accelerated Spotify equalizer bars */
+@keyframes eqBounce {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  transform: scaleY(0.42);
+  transition: transform 200ms var(--ease-out), background-color 180ms ease;
+}
+
+.eq-bar-2 {
+  transform: scaleY(0.82);
+}
+
+.eq-bar-3 {
+  transform: scaleY(0.58);
+}
+
+.eq-playing {
+  animation: eqBounce 950ms ease-in-out infinite;
+}
+
+.eq-playing.eq-bar-2 {
+  animation-duration: 780ms;
+  animation-delay: 140ms;
+}
+
+.eq-playing.eq-bar-3 {
+  animation-duration: 1120ms;
+  animation-delay: 260ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .group\/spotify:hover .eq-idle {
+    background-color: var(--accent);
+    animation: eqBounce 900ms ease-in-out infinite;
+  }
+
+  .group\/spotify:hover .eq-idle.eq-bar-2 {
+    animation-duration: 720ms;
+    animation-delay: 120ms;
+  }
+
+  .group\/spotify:hover .eq-idle.eq-bar-3 {
+    animation-duration: 1040ms;
+    animation-delay: 220ms;
+  }
+}
+
 /* Reduced motion: gentler transitions, zero positional displacement */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -251,7 +306,9 @@
   .reveal-line,
   .brand-draw-a,
   .brand-draw-o,
-  .brand-keystone-enter {
+  .brand-keystone-enter,
+  .eq-playing,
+  .group\/spotify:hover .eq-idle {
     animation: none;
     opacity: 1;
     clip-path: none;

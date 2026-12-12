@@ -1,5 +1,5 @@
 import { ArrowUpRight, Copy } from 'lucide-react';
-import { PROFILE } from '../data/portfolio';
+import { PERSONAL, PROFILE } from '../data/portfolio';
 import { BrandMark } from './BrandMark';
 
 interface FooterProps {
@@ -47,6 +47,30 @@ export function Footer({ onCopy }: FooterProps) {
             <p className="mt-5 max-w-lg text-sm leading-relaxed text-[var(--ink-secondary)] sm:text-base">
               {PROFILE.bioExtended}
             </p>
+
+            {/* *bytony Social Strip */}
+            <div className="mt-8">
+              <p className="font-mono-tech text-[10px] tracking-wider text-[var(--ink-muted)] uppercase">
+                Elsewhere · *bytony
+              </p>
+              <div className="mt-2.5 flex flex-wrap gap-2">
+                {PERSONAL.socials.map((social) => (
+                  <a
+                    key={social.label}
+                    href={social.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="pressable hover-arrow-shift inline-flex items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                  >
+                    <span className="font-medium text-[var(--ink)]">{social.label}</span>
+                    <span className="font-mono-tech text-[11px] text-[var(--ink-muted)]">
+                      {social.handle}
+                    </span>
+                    <ArrowUpRight className="arrow-icon h-3 w-3 opacity-60" />
+                  </a>
+                ))}
+              </div>
+            </div>
           </div>
 
           <div className="lg:col-span-5">

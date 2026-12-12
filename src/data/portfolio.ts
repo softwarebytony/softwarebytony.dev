@@ -91,7 +91,35 @@ export const PROFILE = {
     chalka: 'https://chalka.ng',
     facilityManager: 'https://facilitymanager.ng',
     pluralsight: 'https://app.pluralsight.com/profile/frontendtony',
+    x: 'https://x.com/x_by_tony',
+    instagram: 'https://instagram.com/igbytony',
+    threads: 'https://www.threads.net/@threadsbytony',
+    chess: 'https://www.chess.com/member/checkbytony',
+    spotify: 'https://open.spotify.com/user/musicbytony',
   },
+};
+
+export const PERSONAL = {
+  sports: ['Padel', 'Tennis', 'Football'],
+  clubs: ['Manchester United', 'Real Madrid'],
+  sportsNote:
+    'Racket sports when I step away from the screen, and weekend football — backing Manchester United and Real Madrid.',
+  games: ['Chess', 'FIFA', 'GTA VI', 'English 8-Ball'],
+  gamesNote:
+    'Rapid and blitz games on Chess.com, FIFA, English 8-ball pool (reds & yellows, then the black), and patiently waiting on GTA VI.',
+  chessHandle: 'checkbytony',
+  chessUrl: 'https://www.chess.com/member/checkbytony',
+  spotifyHandle: 'musicbytony',
+  spotifyUrl: 'https://open.spotify.com/user/musicbytony',
+  musicNote:
+    'Playlists and steady rotation while building — always on the lookout for the next record worth looping.',
+  socials: [
+    { label: 'X', handle: '@x_by_tony', href: 'https://x.com/x_by_tony' },
+    { label: 'Instagram', handle: '@igbytony', href: 'https://instagram.com/igbytony' },
+    { label: 'Threads', handle: '@threadsbytony', href: 'https://www.threads.net/@threadsbytony' },
+    { label: 'Chess.com', handle: 'checkbytony', href: 'https://www.chess.com/member/checkbytony' },
+    { label: 'Spotify', handle: 'musicbytony', href: 'https://open.spotify.com/user/musicbytony' },
+  ],
 };
 
 export const FOCUS_LENSES: FocusLens[] = [

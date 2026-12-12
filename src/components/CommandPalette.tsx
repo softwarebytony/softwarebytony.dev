@@ -80,6 +80,14 @@ export function CommandPalette({
         run: () => jump('#systems'),
       },
       {
+        id: 'nav-beyond',
+        group: 'Navigate',
+        label: 'Off the Clock (Sports, Games, Spotify)',
+        hint: '#beyond',
+        icon: <Compass className="h-4 w-4" />,
+        run: () => jump('#beyond'),
+      },
+      {
         id: 'nav-contact',
         group: 'Navigate',
         label: 'Contact & Profiles',
@@ -154,6 +162,28 @@ export function CommandPalette({
         icon: <ArrowUpRight className="h-4 w-4" />,
         run: () => {
           window.open(PROFILE.links.facilityManager, '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      },
+      {
+        id: 'open-chess',
+        group: 'Preferences & Links',
+        label: 'Challenge on Chess.com',
+        hint: 'checkbytony',
+        icon: <ArrowUpRight className="h-4 w-4" />,
+        run: () => {
+          window.open(PROFILE.links.chess, '_blank', 'noopener,noreferrer');
+          onClose();
+        },
+      },
+      {
+        id: 'open-spotify',
+        group: 'Preferences & Links',
+        label: 'Open Spotify Profile',
+        hint: 'musicbytony',
+        icon: <ArrowUpRight className="h-4 w-4" />,
+        run: () => {
+          window.open(PROFILE.links.spotify, '_blank', 'noopener,noreferrer');
           onClose();
         },
       },
