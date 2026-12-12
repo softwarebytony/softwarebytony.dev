@@ -76,7 +76,7 @@ export const PROFILE = {
   lastName: 'Oyathelemhi',
   fullName: 'Anthony Oyathelemhi',
   handle: 'softwarebytony',
-  linkedinHandle: 'frontendtony',
+  linkedinHandle: 'softwarebytony',
   headline: 'Fullstack Software Engineer & Founder',
   location: 'Valencia, Spain',
   timezone: 'Europe/Madrid',
@@ -86,7 +86,7 @@ export const PROFILE = {
     'I bridge product thinking with deep engineering execution across TypeScript, React, Next.js, and C#/.NET Core. Whether establishing frontend architecture standards, designing multi-tenant caching layers, or founding Axiom Labs to ship Chalka and Facility Manager, I focus on reliability, accessibility, and lasting craft.',
   links: {
     github: 'https://github.com/softwarebytony',
-    linkedin: 'https://www.linkedin.com/in/frontendtony',
+    linkedin: 'https://www.linkedin.com/in/softwarebytony',
     axiom: 'https://axiomlabs.ng',
     chalka: 'https://chalka.ng',
     facilityManager: 'https://facilitymanager.ng',

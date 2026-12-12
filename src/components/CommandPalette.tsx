@@ -117,7 +117,7 @@ export function CommandPalette({
         id: 'copy-linkedin',
         group: 'Preferences & Links',
         label: 'Copy LinkedIn Profile URL',
-        hint: 'in/frontendtony',
+        hint: 'in/softwarebytony',
         icon: <Copy className="h-4 w-4" />,
         run: () => {
           onCopy(PROFILE.links.linkedin, 'LinkedIn URL');

@@ -9,7 +9,7 @@ interface FooterProps {
 const CONTACT_CHANNELS = [
   {
     label: 'LinkedIn',
-    value: 'linkedin.com/in/frontendtony',
+    value: 'linkedin.com/in/softwarebytony',
     href: PROFILE.links.linkedin,
   },
   {
