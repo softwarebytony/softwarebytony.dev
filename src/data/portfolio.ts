@@ -301,27 +301,29 @@ export const PROJECTS: ProjectCaseStudy[] = [
     number: '05',
     name: 'Urban Sports Club',
     tagline:
-      'High-scale European sports and wellness membership platform engineered for reliability and cross-border scale.',
+      'Partner scheduling platform serving 11,400+ European gyms and studios — led a .NET-to-Go/gRPC migration and 93x faster Vite modernization.',
     role: 'Software Engineer · Spain',
     category: 'Consumer Scale-Up · Europe',
     specs: [
-      { label: 'Backend', value: '.NET Core' },
-      { label: 'Telemetry', value: 'Datadog' },
-      { label: 'Region', value: 'Europe' },
+      { label: 'Scale', value: '11.4K+ Partners' },
+      { label: 'Migration', value: '.NET → Go/gRPC' },
+      { label: 'Dev Start', value: '93x Faster' },
     ],
-    modules: ['.NET Core Services', 'Datadog Tracing', 'Web Engineering'],
+    modules: ['.NET → Go Scheduling Migration', 'RRULE Cutover & Tooling', 'Partner Web Portal (Vite)'],
     summary:
-      'Engineering core software systems and instrumented user experiences for Europe’s leading flexible sports and wellness network from Spain.',
+      'Led the partner-facing React/TypeScript web portal and owned a 6-month cross-team backend migration moving recurring scheduling for 11,400+ partners (18,400+ locations, 30,300+ courses, ~268K sessions/week across 10 time zones) from a legacy C#/.NET service to a Go/gRPC scheduling platform.',
     challenge:
-      'Operating a high-throughput cross-border membership network requires strong service contracts, disciplined observability, and dependable full-stack execution.',
+      'Dual-system schedule copies were drifting and blocking retirement of a 237 GB legacy PostgreSQL database (150M+ rows), while the partner web portal suffered from 18.4s Webpack cold starts and 1,567 lines of legacy build configuration.',
     architecture: [
-      'Delivering production backend services and modern web capabilities with .NET Core and TypeScript.',
-      'Instrumenting traces, metrics, and alerts with Datadog to protect reliability and accelerate incident diagnosis.',
+      'Designed a fail-safe, flag-based cutover inferring ownership from RFC 5545 RRULE presence (preventing duplicate sessions with zero new tables), enabling a clean all-partners switch.',
+      'Built throttled, checkpointed operational tools for RRULE backfill (~1.1M future sessions), merging 1,455 multi-schedule legacy courses, and rollback resync with dry-run and canary safeguards.',
+      'Spearheaded a zero-downtime Webpack → Vite migration across 159 source files while preserving the React 18 runtime, CI pipeline, and Docker deploy workflow.',
     ],
     impact: [
-      'Collaborating across distributed European product and engineering teams with strong automated test coverage.',
+      'Unblocked decommissioning of a 237 GB legacy PostgreSQL database (150M+ rows); ran go-live incident response via Datadog APM/K8s metrics, restoring 1,603 wrongly cancelled sessions and doubling future schedule coverage (54K → 107K).',
+      'Cut partner portal dev cold starts 93x (18.4s → 198ms), halved production builds (32.5s → 16.0s), removed 98% of build config (1,567 → 30 lines, 23 deps), and shrank build output 33% (40 MB → 27 MB).',
     ],
-    stack: ['.NET Core', 'C#', 'Datadog', 'TypeScript', 'React', 'Distributed Systems'],
+    stack: ['.NET Core', 'C#', 'Go', 'gRPC / Protobuf', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Kubernetes', 'Datadog'],
   },
 ];
 
@@ -389,16 +391,18 @@ export const EXPERIENCES: ExperienceItem[] = [
     company: 'Urban Sports Club',
     role: 'Software Engineer',
     scopeLabel: 'European Scale-Up',
-    scaleTag: '.NET Core · Datadog',
+    scaleTag: '11.4K+ Partners · .NET → Go',
     location: 'Spain · Hybrid',
     domains: ['fullstack'],
     summary:
-      'Full-stack software engineer building reliable services and instrumented product experiences for Europe’s flexible sports and wellness network.',
+      'Owned the partner-facing web portal and led a 6-month cross-team migration moving recurring scheduling for 11,400+ European fitness partners from a legacy C#/.NET service to a Go/gRPC platform.',
     highlights: [
-      'Engineering production backend and web capabilities across .NET Core and modern TypeScript.',
-      'Strengthening production observability and service health with Datadog monitoring, tracing, and alerting.',
+      'Led end-to-end scheduling migration for 11,400+ partners (18,400+ locations, 30,300+ courses, ~268K sessions/week across 10 time zones) from a legacy .NET service to Go/gRPC—unblocking decommissioning of a 237 GB PostgreSQL database (150M+ rows).',
+      'Designed a fail-safe, reversible cutover using RFC 5545 RRULE ownership (zero duplicate sessions, no new tables), plus throttled, checkpointed tools for RRULE backfill (~1.1M future sessions), merging 1,455 multi-schedule courses, and rollback resync with dry-run and canary safeguards.',
+      'Ran go-live and production incident response via Datadog APM/K8s metrics—root-causing a latent recurrence quirk, a DST/time-zone bug, and a 60s Kubernetes CronJob timeout; restored 1,603 wrongly cancelled sessions and doubled future schedule coverage (54K → 107K).',
+      'Owned the partner-facing React/TypeScript portal and executed a zero-downtime Webpack → Vite migration across 159 source files—cutting dev cold starts 93x (18.4s → 198ms), halving production builds (32.5s → 16.0s), removing 98% of build config (1,567 → 30 lines, 23 deps), and shrinking build output 33% (40 MB → 27 MB).',
     ],
-    stack: ['.NET Core', 'C#', 'Datadog', 'TypeScript', 'React'],
+    stack: ['C# / .NET Core', 'Go', 'gRPC', 'PostgreSQL', 'React', 'TypeScript', 'Vite', 'Kubernetes', 'Datadog'],
   },
   {
     id: 'rise',
@@ -525,7 +529,7 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     subtitle: 'Accessible, responsive, performance-obsessed web & hybrid apps',
     skills: [
       { name: 'TypeScript', usedAt: ['Axiom Labs', 'Urban Sports Club', 'Rise', 'Salus Cloud'] },
-      { name: 'React / Next.js', usedAt: ['Chalka', 'Facility Manager', 'Rise', 'Salus Cloud', 'TMBP', 'Trium'] },
+      { name: 'React / Next.js', usedAt: ['Urban Sports Club', 'Chalka', 'Facility Manager', 'Rise', 'Salus Cloud', 'TMBP', 'Trium'] },
       { name: 'React Native / Expo', usedAt: ['Chalka (4 Native Apps)'] },
       { name: 'Capacitor (iOS / Android)', usedAt: ['Facility Manager'] },
       { name: 'Tailwind CSS / SCSS', usedAt: ['Chalka', 'Facility Manager', 'Rise'] },
@@ -540,7 +544,8 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'Backend, Data & Architecture',
     subtitle: 'Multi-tenant APIs, CQRS, caching strategies, and durable schemas',
     skills: [
-      { name: 'C# / .NET 8 & Core', usedAt: ['Facility Manager', 'Urban Sports Club', 'Salus Cloud'] },
+      { name: 'C# / .NET 8 & Core', usedAt: ['Urban Sports Club', 'Facility Manager', 'Salus Cloud'] },
+      { name: 'Go & gRPC / Protobuf', usedAt: ['Urban Sports Club'] },
       { name: 'Clean Arch & CQRS', usedAt: ['Facility Manager'] },
       { name: 'Node.js / Express', usedAt: ['Axiom Labs', 'Lubred'] },
       { name: 'Python', usedAt: ['Scripting & Backend Services'] },
@@ -555,10 +560,10 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
     title: 'Cloud, CI/CD & Observability',
     subtitle: 'Automated quality gates, payments, and production telemetry',
     skills: [
-      { name: 'Google Cloud (GCP)', usedAt: ['GCP Certified', 'Facility Manager', 'Lubred'] },
+      { name: 'Google Cloud (GCP / GKE)', usedAt: ['GCP Certified', 'Urban Sports Club', 'Facility Manager', 'Lubred'] },
       { name: 'AWS & Azure', usedAt: ['AWS Certified', 'Cloud SaaS'] },
-      { name: 'Docker & Kamal', usedAt: ['Facility Manager', 'Urban Sports Club'] },
-      { name: 'GitHub Actions CI/CD', usedAt: ['Rise', 'Lubred', 'Axiom Labs'] },
+      { name: 'Kubernetes, Helm & Docker', usedAt: ['Urban Sports Club', 'Facility Manager'] },
+      { name: 'GitHub Actions CI/CD', usedAt: ['Urban Sports Club', 'Rise', 'Lubred', 'Axiom Labs'] },
       { name: 'Datadog & Sentry', usedAt: ['Urban Sports Club', 'Rise'] },
       { name: 'WebAuthn & Biometrics', usedAt: ['Facility Manager'] },
       { name: 'Paystack & Webhooks', usedAt: ['Chalka', 'Facility Manager'] },
